@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  api:
+    build: ./app/api
+    ports:
+      - "8000:8000"
+    environment:
+      - AWS_REGION=us-east-1
+    volumes:
+      - ./app/api:/app
+
+  worker:
+    build: ./app/worker
+    environment:
+      - AWS_REGION=us-east-1
+      - SQS_QUEUE_URL=http://localstack:4566/000000000000/worker-queue
+
+  localstack:
+    image: localstack/localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs,s3,secretsmanager

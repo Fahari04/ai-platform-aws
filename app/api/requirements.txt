@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+langgraph
+langchain-aws
+langchain-core
+boto3
+psycopg2-binary
